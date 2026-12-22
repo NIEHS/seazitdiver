@@ -1,4 +1,6 @@
-FROM nginx:mainline-alpine
+# Pinned nginx version (security scan: nginx must be >= 1.31.11).
+# To upgrade, change the tag below; see https://hub.docker.com/_/nginx
+FROM nginx:1.31.11-alpine
 
 RUN apk --no-cache upgrade && \
     # Install curl without specifying the version

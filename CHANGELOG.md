@@ -4,7 +4,14 @@ All notable changes to SEAZIT-DIVER are documented in this file. Versions are da
 
 ---
 
-## [2026-10-29] — Current
+## [Unreleased]
+
+### Security
+- nginx base image pinned to `nginx:1.31.11-alpine` (was floating `nginx:mainline-alpine`, which left the production host on nginx 1.31.4). Addresses the 2026-12 Nessus scan finding for `ehssztvlp01` (fixed version 1.31.11).
+
+---
+
+## [2026-10-29]
 
 ### Fixed
 - **BMC by dataset tab:** per-substance endpoint selection in `RankedBarchartHandler.js` used `_.min(iteratee)`, which in Lodash 4 ignores the iteratee and returns the first row. Replaced with `_.minBy`. Activity-mode non-mortality BMCs are unchanged (an upstream sort masked the bug); the Mortality BMC column (both modes) and Specificity-mode non-mortality BMCs now correctly show each substance's lowest BMC, and substances active on any selected endpoint are no longer shown as "-" in Specificity mode.
@@ -17,7 +24,7 @@ All notable changes to SEAZIT-DIVER are documented in this file. Versions are da
 - `Makefile` is no longer distributed (local developer convenience only; listed in `.gitignore`).
 - Synced `spec.md` with the current repository: removed `Makefile` from the directory tree, replaced `make test` / `make test_all` with direct `pytest` commands, and updated the Database section to describe NIEHS-internal data access and the planned public sample database.
 - Updated header/footer to the 2026-10 NTP shared header/footer (2026-10-14).
-- nginx base image upgraded to `nginx:mainline-alpine`, libcurl bumped to 8.21.0, `server_tokens off` (2026-08-27).
+- nginx base image upgraded to `nginx:mainline-alpine` (2026-08-27). (The libcurl 8.21.0 bump and `server_tokens off` from that commit were reverted on 2026-09-01; libcurl is still built at 8.9.1.)
 - Renamed `SeazitApp` view/template/container to `Seazitdiver` (2026-08-26).
 - Added `shiny/` placeholders for the Dataset and Quality control Shiny apps (2026-08-06).
 
